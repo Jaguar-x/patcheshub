@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { site } from "@/config/site";
+import { pageMetadata, titleTemplate } from "@/config/metadata";
 import "@/styles/globals.css";
 
 const displayFont = localFont({
@@ -20,8 +20,8 @@ const bodyFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: `${site.name} — ${site.tagline}`, template: `%s | ${site.name}` },
-  description: site.description,
+  title: { default: pageMetadata["/"].title, template: titleTemplate },
+  description: pageMetadata["/"].description,
   robots: { index: false, follow: false },
 };
 

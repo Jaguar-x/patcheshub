@@ -1,23 +1,13 @@
+import { pageMetadata } from "@/config/metadata";
 import type { Metadata } from "next";
-import { productCategories } from "@/content/products";
-import { quoteChoices } from "@/content/quote";
+import { quoteSelection } from "@/lib/quote-selection";
 import { QuoteForm } from "@/components/forms/quote-form";
 
-export const metadata: Metadata = { title: "Get a Quote" };
+export const metadata: Metadata = pageMetadata["/quote"];
 
 export default async function QuotePage({ searchParams }: { searchParams: Promise<{ product?: string; style?: string }> }) {
   const { product, style } = await searchParams;
-  const initialProduct = productCategories.find(({ slug }) => slug === product)?.slug;
-  const patchStyles: Record<string, string> = {
-    pvc: "PVC", embroidered: "Embroidered", woven: "Woven", chenille: "Chenille",
-    printed: "Sublimated", leather: "Leather",
-  };
-  const requestedStyle = initialProduct === "keychains" && style === "pvc"
-    ? "PVC / Rubber"
-    : style && Object.hasOwn(patchStyles, style) ? patchStyles[style] : undefined;
-  const initialMaterial = initialProduct && requestedStyle &&
-    quoteChoices(initialProduct, "").find(({ key }) => key === "material")?.options.includes(requestedStyle)
-    ? requestedStyle : undefined;
+  const { initialProduct, initialMaterial } = quoteSelection(product, style);
   return (
     <section className="section-space quote-page" aria-labelledby="quote-heading">
       <div className="page-container">
@@ -30,4 +20,3 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
     </section>
   );
 }
-

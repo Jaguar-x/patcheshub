@@ -30,4 +30,4 @@ export const blogPosts = [
       { title: "Hook-and-loop", body: "Choose hook-and-loop if you plan to swap patches. The patch attaches to a matching loop panel, so check the panel’s size before choosing your patch dimensions." },
     ],
   },
-];
+] as const;

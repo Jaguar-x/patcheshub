@@ -2,12 +2,50 @@
 
 import { keychainTypes } from "@/content/keychains";
 import { patchTypes } from "@/content/patch-types";
+import { pinTypes } from "@/content/pins";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
-import { productCategories } from "@/content/products";
-import { ArrowIcon, SparkIcon } from "@/components/ui/icons";
+import { ArrowIcon } from "@/components/ui/icons";
+import { QuoteIcon } from "@/components/ui/quote-icon";
+
+type ProductLink = { name: string; href: string };
+type ProductCategory = { id: string; name: string } & (
+  { href: string; links?: never } | { href?: string; links: readonly ProductLink[] }
+);
+
+const productMenu: readonly ProductCategory[] = [
+  {
+    id: "badge",
+    name: "Custom Patches",
+    href: "/custom-patches",
+    links: patchTypes.map(({ id, name }) => ({ name, href: `/custom-patches/${id}-patch` })),
+  },
+  {
+    id: "pins",
+    name: "Custom Pins",
+    href: "/pins",
+    links: pinTypes
+      .filter(({ id }) => id === "hard-enamel" || id === "soft-enamel")
+      .map(({ id, title }) => ({ name: title, href: `/pins#pin-${id}` })),
+  },
+  { id: "coins", name: "Custom Coins", href: "/coins" },
+  {
+    id: "keychains",
+    name: "Custom Keychains",
+    links: keychainTypes.map(({ id, name }) => ({ name, href: `/keychains/${id}` })),
+  },
+];
+
+function ProductMenuLabel({ id, name }: { id: string; name: string }) {
+  return (
+    <span className="product-menu-label">
+      <span className={`product-menu-icon product-menu-icon-${id}`}><QuoteIcon kind={id} /></span>
+      {name}
+    </span>
+  );
+}
 
 function DropdownChevron() {
   return (
@@ -20,37 +58,35 @@ function DropdownChevron() {
 export function SiteHeader() {
   const pathname = usePathname();
   const [productsOpen, setProductsOpen] = useState(false);
-  const categories = productCategories.map((product) => ({
-    kind: product.slug, name: product.slug === "pins" ? "Custom Pins" : product.name,
-    href: product.slug === "coins" ? "/coins" : product.slug === "pins" ? "/pins" : `/#${product.slug}`,
-  }));
-  const promotionalProducts = [
-    ...categories.filter(({ kind }) => kind !== "patches" && kind !== "keychains"),
-    ...keychainTypes.map(({ product, id, name }) => ({ kind: product, name, href: `/keychains/${id}` })),
-  ];
-  const patches = patchTypes.map((product) => ({
-    kind: product.id, name: product.name, href: `/patches/${product.id}`,
-  }));
+  const [activeProduct, setActiveProduct] = useState<string | null>(productMenu[0].id);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
+  const productNavigationRef = useRef<HTMLDivElement>(null);
   const mobileRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const productButtonRef = useRef<HTMLButtonElement>(null);
-
-  function openProducts() {
-    setProductsOpen(true);
-  }
 
   function handleProductsClick(event: MouseEvent<HTMLButtonElement>) {
     const mouseHover = event.detail > 0 && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     setProductsOpen((open) => mouseHover || !open);
   }
 
-  function closeMenus() { setProductsOpen(false); setMobileOpen(false); }
+  function renderProductLink({ name, href }: ProductLink) {
+    return <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenus}>{name}</Link>;
+  }
+
+  function closeProducts() {
+    setProductsOpen(false);
+    setActiveProduct(productMenu[0].id);
+  }
+
+  function closeMenus() {
+    closeProducts();
+    setMobileOpen(false);
+  }
 
   useEffect(() => {
     function closeOutside(event: PointerEvent) {
-      if (!headerRef.current?.contains(event.target as Node)) setProductsOpen(false);
+      if (!productNavigationRef.current?.contains(event.target as Node)) closeProducts();
     }
     function onEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
@@ -60,7 +96,7 @@ export function SiteHeader() {
     }
     function onResize() {
       if (window.innerWidth >= 900) setMobileOpen(false);
-      else setProductsOpen(false);
+      else closeProducts();
     }
     document.addEventListener("pointerdown", closeOutside);
     document.addEventListener("keydown", onEscape);
@@ -93,84 +129,109 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   return (
-    <header
-      ref={headerRef}
-      className="site-header"
-      onPointerLeave={(event) => {
-        if (event.pointerType === "mouse") setProductsOpen(false);
-      }}
-    >
+    <header className="site-header">
       <div className="page-container header-inner">
         <BrandLogo />
         <nav aria-label="Main navigation" className="desktop-nav">
-          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenus}>Home</Link>
-          <button
-            ref={productButtonRef}
-            type="button"
-            aria-expanded={productsOpen}
-            aria-controls={productsOpen ? "product-navigation" : undefined}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") openProducts();
+          <div
+            ref={productNavigationRef}
+            className="product-navigation"
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse" && !event.currentTarget.querySelector(":focus-visible")) closeProducts();
             }}
-            onClick={handleProductsClick}
-          >Products <DropdownChevron /></button>
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node)) closeProducts();
+            }}
+          >
+            <button
+              ref={productButtonRef}
+              type="button"
+              aria-expanded={productsOpen}
+              aria-controls={productsOpen ? "product-menu" : undefined}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setProductsOpen(true);
+              }}
+              onClick={handleProductsClick}
+            >Products <DropdownChevron /></button>
+            {productsOpen && (
+              <div id="product-menu" className="product-menu">
+                <ul className="page-container product-menu-grid">
+                  {productMenu.map(({ id, name, href, links }) => links ? (
+                    <li className="product-menu-group" key={id}>
+                      <button
+                        type="button"
+                        className="product-menu-category"
+                        id={`product-category-${id}`}
+                        aria-expanded={activeProduct === id}
+                        aria-controls={`product-links-${id}`}
+                        onPointerEnter={(event) => {
+                          if (event.pointerType === "mouse") setActiveProduct(id);
+                        }}
+                        onClick={() => setActiveProduct(id)}
+                      >
+                        <ProductMenuLabel id={id} name={name} />
+                        <DropdownChevron />
+                      </button>
+                      <ul
+                        className="product-menu-links"
+                        id={`product-links-${id}`}
+                        aria-labelledby={`product-category-${id}`}
+                        hidden={activeProduct !== id}
+                      >
+                        {links.map((link) => <li key={link.href}>{renderProductLink(link)}</li>)}
+                        {href && <li className="product-menu-overview">{renderProductLink({ href, name: `View all ${name.toLowerCase()}` })}</li>}
+                      </ul>
+                    </li>
+                  ) : (
+                    <li className="product-menu-group" key={id}>
+                      <Link
+                        className="product-menu-category"
+                        href={href}
+                        aria-current={pathname === href ? "page" : undefined}
+                        onPointerEnter={(event) => {
+                          if (event.pointerType === "mouse") setActiveProduct(null);
+                        }}
+                        onFocus={() => setActiveProduct(null)}
+                        onClick={closeMenus}
+                      >
+                        <ProductMenuLabel id={id} name={name} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
           <Link href="/quote" aria-current={pathname === "/quote" ? "page" : undefined} onClick={closeMenus}>Get a Quote</Link>
-          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenus}>About Company</Link>
-          <Link href="/blog" aria-current={pathname === "/blog" ? "page" : undefined} onClick={closeMenus}>Blog</Link>
+          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenus}>Company</Link>
           <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeMenus}>Contact us</Link>
         </nav>
         <Link className="button button-navy header-cta" href="/quote" onClick={closeMenus}>Let’s make it <ArrowIcon /></Link>
-        <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setMobileOpen(true); setProductsOpen(false); }}><span /><span /></button>
+        <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setMobileOpen(true); closeProducts(); }}><span /><span /></button>
       </div>
-      {productsOpen && <div id="product-navigation" className="mega-menu" onBlur={(event) => { if (!headerRef.current?.contains(event.relatedTarget as Node)) setProductsOpen(false); }}>
-        <div className="page-container product-menu-grid">
-          <section>
-            <h2><SparkIcon /> Featured Products</h2>
-            {patches.filter(({ kind }) => kind === "embroidered" || kind === "pvc").map((patch) => (
-              <Link key={patch.kind} href={patch.href} onClick={closeMenus}>{patch.name}</Link>
-            ))}
-            <Link className="product-menu-all" href="/#products" onClick={closeMenus}>View all products</Link>
-          </section>
-          <section>
-            <h2><SparkIcon /> Custom Patches</h2>
-            {patches.map((patch) => (
-              <Link key={patch.kind} href={patch.href} aria-current={pathname === patch.href ? "page" : undefined}
-                onClick={closeMenus}>{patch.name}</Link>
-            ))}
-          </section>
-          <section>
-            <h2><SparkIcon /> Promotional Products</h2>
-            {promotionalProducts.map((product) => (
-              <Link key={product.kind} href={product.href} aria-current={pathname === product.href ? "page" : undefined} onClick={closeMenus}>{product.name}</Link>
-            ))}
-          </section>
-          <section className="product-menu-guides">
-            <h2><SparkIcon /> Patch Styles</h2>
-            <Link href="/blog/choosing-a-patch-material" onClick={closeMenus}>Patch materials</Link>
-            <Link href="/blog/choosing-a-patch-backing" onClick={closeMenus}>Patch backings</Link>
-          </section>
-        </div>
-      </div>}
       {mobileOpen && <div ref={mobileRef} id="mobile-navigation" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation">
         <div className="mobile-menu-top"><span className="eyebrow">Explore PatchesHub</span><button type="button" aria-label="Close navigation menu" onClick={() => { closeMenus(); menuButtonRef.current?.focus(); }}>✕</button></div>
         <nav aria-label="Mobile navigation">
-          <Link href="/" onClick={closeMenus}>Home <ArrowIcon /></Link>
           <details className="mobile-product-menu">
             <summary>Products <DropdownChevron /></summary>
-            <details className="patch-submenu mobile-patch-label">
-              <summary>Custom Patches <DropdownChevron /></summary>
-              <div className="mobile-products">
-                {patches.map((patch) => <Link key={patch.kind} href={patch.href} aria-current={pathname === patch.href ? "page" : undefined} onClick={closeMenus}>{patch.name}</Link>)}
-              </div>
-            </details>
             <div className="mobile-products">
-              {promotionalProducts.map((product) => <Link key={product.kind} href={product.href} aria-current={pathname === product.href ? "page" : undefined} onClick={closeMenus}>{product.name}</Link>)}
-              <Link href="/#products" onClick={closeMenus}>All products</Link>
+              {productMenu.map(({ id, name, href, links }) => links ? (
+                <details className="mobile-submenu" key={id}>
+                  <summary><ProductMenuLabel id={id} name={name} /> <DropdownChevron /></summary>
+                  <ul>
+                    {href && <li>{renderProductLink({ href, name: `View all ${name.toLowerCase()}` })}</li>}
+                    {links.map((link) => <li key={link.href}>{renderProductLink(link)}</li>)}
+                  </ul>
+                </details>
+              ) : (
+                <Link key={id} className="mobile-product-link" href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenus}>
+                  <ProductMenuLabel id={id} name={name} />
+                </Link>
+              ))}
             </div>
           </details>
           <Link href="/quote" aria-current={pathname === "/quote" ? "page" : undefined} onClick={closeMenus}>Get a Quote <ArrowIcon /></Link>
-          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenus}>About Company <ArrowIcon /></Link>
-          <Link href="/blog" aria-current={pathname === "/blog" ? "page" : undefined} onClick={closeMenus}>Blog <ArrowIcon /></Link>
+          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenus}>Company <ArrowIcon /></Link>
           <Link href="/contact" onClick={closeMenus}>Contact <ArrowIcon /></Link>
         </nav>
         <Link href="/quote" className="button button-red" onClick={closeMenus}>Start your project <ArrowIcon /></Link>

@@ -8,7 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!origin) return [];
 
   const paths = [
-    ...patchTypes.map(({ id }) => `/patches/${id}`),
+    "/custom-patches",
+    ...patchTypes.map(({ id }) => `/custom-patches/${id}-patch`),
     "/pins",
     "/coins",
     ...keychainTypes.map(({ id }) => `/keychains/${id}`),

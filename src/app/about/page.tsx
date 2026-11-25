@@ -1,12 +1,10 @@
+import { pageMetadata } from "@/config/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WhyChoosePatchesHub } from "@/components/sections/why-choose-patcheshub";
 import { ArrowIcon, SparkIcon } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "About PatchesHub",
-  description: "Learn how PatchesHub helps individuals, teams, and brands create custom patches, pins, coins, and keychains.",
-};
+export const metadata: Metadata = pageMetadata["/about"];
 
 export default function AboutPage() {
   return (

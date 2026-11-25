@@ -1,3 +1,4 @@
+import { QuotePopup } from "@/components/forms/quote-popup";
 import { PatchPhotoPrint } from "@/components/sections/patch-photo-print";
 import { CustomerReviews } from "@/components/sections/customer-reviews";
 import { RelatedPatchTypes } from "@/components/sections/related-patch-types";
@@ -35,6 +36,14 @@ const orderSteps = [
 ] as const;
 
 const portfolio = [
+  { file: "pvc/Alder Trail Mountain Shield Patch-3.png", title: "Alder Trail", description: "A forest-green mountain shield on a canvas pack.", alt: "Alder Trail PVC shield with a mountain and orange sun" },
+  { file: "pvc/APEX 47 Motorsport Patch on Tool Roll-5.png", title: "Apex 47", description: "Cream lettering and red racing stripes on a mechanic’s tool roll.", alt: "Black Apex 47 motorsport patch beside socket wrenches" },
+  { file: "pvc/Breakwater Wave Longboard Patch-4.png", title: "Breakwater", description: "A cut-to-shape wave curls around a yellow longboard.", alt: "Teal wave and longboard PVC patch on a surfboard" },
+  { file: "pvc/Crag Club Mountain Goat Rubber Patch-2.png", title: "Crag Club", description: "The patch edge follows the mountain goat’s horns and rocky perch.", alt: "Ochre mountain goat patch with raised Crag Club lettering" },
+  { file: "pvc/Kiln Coffee Moka Pot Patch-7.png", title: "Kiln Coffee", description: "A moka pot sits inside a terracotta arch on a café apron.", alt: "Kiln Coffee PVC apron patch with a cream moka pot" },
+  { file: "pvc/Olive emperor moth field patch-8.png", title: "Emperor moth", description: "Amber and cream wing markings stand out against an olive field patch.", alt: "Round olive PVC patch with an emperor moth on a field pouch" },
+  { file: "pvc/Rivet Works Anvil Patch Sample-1.png", title: "Rivet Works", description: "A raised anvil and two orange sparks fill a blue hexagon.", alt: "Blue Rivet Works PVC anvil badge on a wooden workbench" },
+  { file: "pvc/Tide Survey heron dock patch-6.png", title: "Tide Survey", description: "A pale blue heron stands in molded ripples on a navy oval.", alt: "Tide Survey heron patch resting on weathered dock timber" },
   { file: "pvc-patch-collection.png", title: "Outdoor badge series", description: "Compare round, triangular, and shield outlines for a coordinated set. A shared color palette ties the badges together.", alt: "Round, triangular, and shield-shaped outdoor patch concepts" },
   { file: "pvc-patch-relief.png", title: "Layered mountain shield", description: "Raised coral and cream details separate the mountain artwork from the navy base.", alt: "Navy shield patch concept with raised coral and cream artwork" },
   { file: "pvc-patch-backpack.png", title: "Backpack emblem", description: "See how the shield fits on an outdoor pack panel and reads against olive fabric.", alt: "Red and navy mountain patch concept on an olive backpack" },
@@ -56,7 +65,7 @@ export function PvcPatchesPage() {
               <h1>Custom PVC<br />patches.</h1>
               <p className="pvc-intro">Turn your logo into a flexible rubber patch with crisp outlines, bold colors, and raised details you can feel. Made for bags, uniforms, outdoor gear, and brand merchandise.</p>
               <div className="pvc-actions">
-                <Link className="button button-red" href={quoteUrl}>Get a PVC patch quote <ArrowIcon /></Link>
+                <QuotePopup className="button button-red" href={quoteUrl}>Get a PVC patch quote <ArrowIcon /></QuotePopup>
               </div>
             </div>
             <figure className="pvc-photo">
@@ -98,11 +107,13 @@ export function PvcPatchesPage() {
         <div className="page-container">
           <p className="eyebrow">Design portfolio</p>
           <h2 id="pvc-portfolio-title">PVC patch concepts</h2>
-          <p className="pvc-section-intro">Explore three concept studies for custom rubber patches, from a coordinated badge collection to a single emblem designed for outdoor gear.</p>
+          <p className="pvc-section-intro">Explore molded lettering, raised emblems, and custom shapes for workwear, outdoor gear, and brand merchandise.</p>
           <PatchPortfolioCarousel labelId="pvc-portfolio-title" slides={portfolio.map(({ file, title, description, alt }) => ({
             title,
             description,
-            image: { src: `${assetPath}/${file}`, alt, width: 1536, height: 1024 },
+            image: file.startsWith("pvc/")
+              ? { src: `${assetPath}/${file}`, alt, width: 1254, height: 1254 }
+              : { src: `${assetPath}/${file}`, alt, width: 1536, height: 1024 },
           }))} />
         </div>
       </section>
@@ -121,7 +132,7 @@ export function PvcPatchesPage() {
             <h2>Have a patch in mind?</h2>
             <p>Share your artwork or describe the idea. Include the size, quantity, where it will go, and your deadline if you have one.</p>
           </div>
-          <Link className="button button-red" href={quoteUrl}>Get a PVC patch quote <ArrowIcon /></Link>
+          <QuotePopup className="button button-red" href={quoteUrl}>Get a PVC patch quote <ArrowIcon /></QuotePopup>
         </div>
       </section>
     </>

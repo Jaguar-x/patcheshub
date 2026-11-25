@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/config/metadata";
 import { keychainTypes } from "@/content/keychains";
 import { patchTypes } from "@/content/patch-types";
 import type { Metadata } from "next";
@@ -6,10 +7,7 @@ import Link from "next/link";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ArrowIcon, CheckIcon, SparkIcon } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Let’s make something yours",
-  description: "Tell PatchesHub about your custom patches, pins, coins, or keychains. No minimum order quantity, design assistance, and proof revisions.",
-};
+export const metadata: Metadata = pageMetadata["/contact"];
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ product?: string | string[] }> }) {
   const params = await searchParams;

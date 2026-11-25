@@ -23,7 +23,7 @@ export function PatchBuyingGuide({ id }: { id: keyof typeof patchSearch }) {
               <PatchCardIcon kind="palette" />
               <h3>Match the finish to your artwork</h3>
               <p>{choice}</p>
-              {related && <Link className="text-link patch-guide-link" href={`/patches/${related.id}`}>Explore {related.name.toLowerCase()} <ArrowIcon /></Link>}
+              {related && <Link className="text-link patch-guide-link" href={`/custom-patches/${related.id}-patch`}>Explore {related.name.toLowerCase()} <ArrowIcon /></Link>}
             </article>
             <article className="patch-glass-card">
               <PatchCardIcon kind="proof" />

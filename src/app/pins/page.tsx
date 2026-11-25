@@ -1,3 +1,5 @@
+import { QuotePopup } from "@/components/forms/quote-popup";
+import { pageMetadata } from "@/config/metadata";
 import { PinBackingPicker } from "@/components/sections/pin-backing-picker";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -10,8 +12,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { PatchCardIcon } from "@/components/ui/patch-card-icon";
 import { pinFaqs, pinSteps, pinTypes } from "@/content/pins";
 
-const title = "Custom Lapel Pins & Enamel Pins";
-const description = "Design custom lapel pins with enamel, printed, die-struck, 3D, and cut-out styles. Compare pin backings, prepare artwork, and request a quote with no minimum order.";
+const { title, description } = pageMetadata["/pins"];
 const origin = process.env.NEXT_PUBLIC_SITE_URL;
 const url = origin ? new URL("/pins", origin) : undefined;
 
@@ -24,8 +25,6 @@ export const metadata: Metadata = {
     openGraph: { title, description, url, images: [new URL("/assets/products/pins/enamel-pin-details.webp", url)] },
   }),
 };
-
-const stylePhotos = ["hard-enamel", "soft-enamel", "printed", "die-struck", "sculpted", "cut-out"] as const;
 
 const quoteUrl = "/quote?product=pins";
 const sunrise = { src: "/assets/products/pins/sunrise-pin-concept.png", alt: "Gold-tone enamel pin concepts with red and navy geometric artwork", width: 700, height: 700 };
@@ -44,7 +43,7 @@ export default function PinsPage() {
               <p className="eyebrow"><span className="tiny-square" /> Custom metal accessories</p>
               <h1>Custom lapel pins.</h1>
               <p className="pvc-intro">Turn a logo, illustration, or emblem into a pin for jackets, hats, bags, and displays. Compare enamel and metal finishes, then choose a backing that suits where the pin will go.</p>
-              <div className="pvc-actions"><Link className="button button-red" href={quoteUrl}>Get a pin quote <ArrowIcon /></Link></div>
+              <div className="pvc-actions"><QuotePopup className="button button-red" href={quoteUrl}>Get a pin quote <ArrowIcon /></QuotePopup></div>
             </div>
             <figure className="pvc-photo">
               <Image {...sunrise} preload sizes="(max-width: 699px) 90vw, 48vw" />
@@ -57,9 +56,9 @@ export default function PinsPage() {
         <div className="page-container">
           <h2 id="pin-types">Types of custom lapel pins</h2>
           <div className="pin-style-grid">
-            {pinTypes.map(({ title, description, icon }, index) => (
-              <article className="patch-glass-card" key={title}>
-                <Image className="pin-style-photo" src={`/assets/products/pins/${stylePhotos[index]}.webp`} alt={`${title} concept`} width={480} height={320} sizes="(max-width: 699px) 90vw, (max-width: 999px) 45vw, 30vw" />
+            {pinTypes.map(({ id, title, description, icon }) => (
+              <article className="patch-glass-card" id={`pin-${id}`} key={id}>
+                <Image className="pin-style-photo" src={`/assets/products/pins/${id}.webp`} alt={`${title} concept`} width={480} height={320} sizes="(max-width: 699px) 90vw, (max-width: 999px) 45vw, 30vw" />
                 <PatchCardIcon kind={icon} />
                 <h3>{title}</h3>
                 <p>{description}</p>
@@ -131,7 +130,7 @@ export default function PinsPage() {
       <section className="pvc-quote">
         <div className="page-container patch-page-grid pvc-editorial">
           <div><h2>Ready to design your pin?</h2><p>Share your artwork, target size, quantity, backing preference, and any deadline.</p></div>
-          <Link className="button button-red" href={quoteUrl}>Get a pin quote <ArrowIcon /></Link>
+          <QuotePopup className="button button-red" href={quoteUrl}>Get a pin quote <ArrowIcon /></QuotePopup>
         </div>
       </section>
     </>

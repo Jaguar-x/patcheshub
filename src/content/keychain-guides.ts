@@ -1,7 +1,5 @@
 export const keychainGuides = {
   pvc: {
-    title: "Custom PVC Keychains & Molded Rubber Keyrings",
-    description: "Create custom PVC rubber keychains with molded logos, raised details, and custom shapes. Compare relief and ring placement, then request a quote with no minimum.",
     benefits: [
       ["Flexible molded rubber", "PVC has a soft, flexible feel that suits everyday keyrings and bag tags. Consider how the shape will sit alongside keys or against a zipper."],
       ["Distinct color areas", "Recessed channels can separate colors and make a simple emblem easier to read. Use clear outlines and tell us which colors are essential to your logo."],
@@ -16,8 +14,6 @@ export const keychainGuides = {
     faq: ["What is the difference between 2D and 3D PVC keychains?", "A 2D molded design uses flat surfaces at different heights. A 3D design can use rounded or sculpted surfaces. Share your artwork so we can review which approach fits."],
   },
   embroidered: {
-    title: "Custom Embroidered Keychains & Fabric Key Fobs",
-    description: "Design custom embroidered keychains and stitched fabric key fobs. Explore thread coverage, tag shapes, and artwork on both sides. No minimum order.",
     benefits: [
       ["Raised thread texture", "Stitches give bold lettering and symbols a tactile finish. Leave enough space around narrow strokes so the thread texture stays visible."],
       ["Fabric and thread contrast", "Choose base fabric and thread colors together. A clear difference in tone helps small words and borders stay legible."],

@@ -1,10 +1,10 @@
 export const pinTypes = [
-  { option: "Hard Enamel", title: "Hard enamel pins", icon: "palette", description: "The enamel is finished level with the metal outlines for a smooth face. This works well for clean logos and simple color blocks. Give the visible metal borders enough room to define the artwork." },
-  { option: "Soft Enamel", title: "Soft enamel pins", icon: "layers", description: "The enamel sits below the raised metal lines, giving the design a textured finish. Consider soft enamel if you want a noticeable ridge around lettering or other parts of the artwork." },
-  { option: "Printed", title: "Printed pins", icon: "photo", description: "A printed face can preserve shading, gradients, and fine artwork. Send a sharp source file and check the crop and smallest details at the finished size." },
-  { option: "Die Struck", title: "Die-struck metal pins", icon: "badge", description: "Raised and recessed metal shapes carry the design without colored enamel. This approach suits a crest, monogram, or emblem that reads clearly in a single metal tone." },
-  { option: "3D", title: "3D sculpted pins", icon: "layers", description: "Sculpted relief uses rounded surfaces to give an emblem, mascot, or landmark dimension. Include reference views and point out the details that should stand highest." },
-  { option: "Cut Out", title: "Cut-out pins", icon: "badge", description: "Open areas through the metal can frame a monogram or give a silhouette more definition. Check that the remaining metal connects the parts of the design at the intended size." },
+  { id: "hard-enamel", option: "Hard Enamel", title: "Hard enamel pins", icon: "palette", description: "The enamel is finished level with the metal outlines for a smooth face. This works well for clean logos and simple color blocks. Give the visible metal borders enough room to define the artwork." },
+  { id: "soft-enamel", option: "Soft Enamel", title: "Soft enamel pins", icon: "layers", description: "The enamel sits below the raised metal lines, giving the design a textured finish. Consider soft enamel if you want a noticeable ridge around lettering or other parts of the artwork." },
+  { id: "printed", option: "Printed", title: "Printed pins", icon: "photo", description: "A printed face can preserve shading, gradients, and fine artwork. Send a sharp source file and check the crop and smallest details at the finished size." },
+  { id: "die-struck", option: "Die Struck", title: "Die-struck metal pins", icon: "badge", description: "Raised and recessed metal shapes carry the design without colored enamel. This approach suits a crest, monogram, or emblem that reads clearly in a single metal tone." },
+  { id: "sculpted", option: "3D", title: "3D sculpted pins", icon: "layers", description: "Sculpted relief uses rounded surfaces to give an emblem, mascot, or landmark dimension. Include reference views and point out the details that should stand highest." },
+  { id: "cut-out", option: "Cut Out", title: "Cut-out pins", icon: "badge", description: "Open areas through the metal can frame a monogram or give a silhouette more definition. Check that the remaining metal connects the parts of the design at the intended size." },
   ] as const;
 
 export const pinBackings = [

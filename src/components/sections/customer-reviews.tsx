@@ -1,56 +1,99 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { patchTypes } from "@/content/patch-types";
 import { reviews, type ReviewProduct } from "@/content/reviews";
 import styles from "./customer-reviews.module.css";
-
-const cardsPerView = 3;
 
 export function CustomerReviews({ product }: { product?: ReviewProduct }) {
   const productReviews = product
     ? reviews.filter((review) => review.product === product)
     : reviews;
   const count = productReviews.length;
-  const [index, setIndex] = useState(0);
+  const track = useRef<HTMLUListElement>(null);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const visibleReviews = Array.from(
-    { length: Math.min(cardsPerView, count) },
-    (_, offset) => productReviews[(index + offset) % count],
-  );
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncPreference = () => setPlaying(!preference.matches);
     syncPreference();
     preference.addEventListener("change", syncPreference);
-    return () => preference.removeEventListener("change", syncPreference);
+    function navigate(direction: number) {
+    const slider = track.current;
+    if (!slider || count < 2) return;
+    const end = slider.scrollWidth - slider.clientWidth;
+    const step = slider.children[1].getBoundingClientRect().left - slider.children[0].getBoundingClientRect().left;
+    const next = direction > 0 && slider.scrollLeft >= end - 1 ? 0
+      : direction < 0 && slider.scrollLeft <= 1 ? end
+      : slider.scrollLeft + direction * step;
+    slider.scrollTo({ left: next, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
+  return () => preference.removeEventListener("change", syncPreference);
   }, []);
 
   useEffect(() => {
-    if (!playing || hovered || focused || count <= cardsPerView) return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % count), 6000);
-    return () => window.clearInterval(timer);
+    const slider = track.current;
+    if (!playing || hovered || focused || !slider || count < 2) return;
+
+    const timer = window.setInterval(() => {
+      const end = slider.scrollWidth - slider.clientWidth;
+      if (end <= 1) return;
+
+      const step = slider.children[1].getBoundingClientRect().left
+        - slider.children[0].getBoundingClientRect().left;
+      const next = slider.scrollLeft >= end - 1 ? 0 : slider.scrollLeft + step;
+      slider.scrollTo({ left: next, behavior: "smooth" });
+    }, 6000);
+    function navigate(direction: number) {
+    const slider = track.current;
+    if (!slider || count < 2) return;
+    const end = slider.scrollWidth - slider.clientWidth;
+    const step = slider.children[1].getBoundingClientRect().left - slider.children[0].getBoundingClientRect().left;
+    const next = direction > 0 && slider.scrollLeft >= end - 1 ? 0
+      : direction < 0 && slider.scrollLeft <= 1 ? end
+      : slider.scrollLeft + direction * step;
+    slider.scrollTo({ left: next, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
+  return () => window.clearInterval(timer);
   }, [count, focused, hovered, playing]);
+
+  function navigate(direction: number) {
+    const slider = track.current;
+    if (!slider || count < 2) return;
+    const end = slider.scrollWidth - slider.clientWidth;
+    const step = slider.children[1].getBoundingClientRect().left - slider.children[0].getBoundingClientRect().left;
+    const next = direction > 0 && slider.scrollLeft >= end - 1 ? 0
+      : direction < 0 && slider.scrollLeft <= 1 ? end
+      : slider.scrollLeft + direction * step;
+    slider.scrollTo({ left: next, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
 
   return (
     <section id="reviews" className={`section-space ${styles.section}`} aria-labelledby="reviews-heading">
       <div className="page-container">
-        <h2 id="reviews-heading">Customer <span className="serif-word">reviews.</span></h2>
+        <div className={styles.heading} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
+          <h2 id="reviews-heading">Customer <span className="serif-word">reviews.</span></h2>
+          {count > 1 && <div className={styles.controls}>
+            <button type="button" aria-label="Previous review" onClick={() => navigate(-1)}>←</button>
+            <button type="button" aria-label="Next review" onClick={() => navigate(1)}>→</button>
+          </div>}
+        </div>
         {count ? (
           <ul
+            ref={track}
             className={styles.carousel}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
-            tabIndex={count > cardsPerView ? 0 : undefined}
             aria-label="Customer reviews"
           >
-            {visibleReviews.map((review) => (
-              <li key={`${index}-${review.id}`} className={styles.card}>
+            {productReviews.map((review) => (
+              <li key={review.id} className={styles.card}>
                 <p className={styles.stars} role="img" aria-label={`${review.rating} out of 5 stars`}>
                   {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
                 </p>

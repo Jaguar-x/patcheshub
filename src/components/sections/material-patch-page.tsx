@@ -1,3 +1,4 @@
+import { QuotePopup } from "@/components/forms/quote-popup";
 import { PatchPhotoPrint } from "@/components/sections/patch-photo-print";
 import { CustomerReviews } from "@/components/sections/customer-reviews";
 import { RelatedPatchTypes } from "@/components/sections/related-patch-types";
@@ -34,7 +35,7 @@ export function MaterialPatchPage({ patch }: { patch: Patch }) {
               <h1>Custom {patch.name.toLowerCase()}.</h1>
               <p className="pvc-intro">{patch.description}</p>
               <div className="pvc-actions">
-                <Link className="button button-red" href={quoteUrl}>Get a quote <ArrowIcon /></Link>
+                <QuotePopup className="button button-red" href={quoteUrl}>Get a quote <ArrowIcon /></QuotePopup>
               </div>
             </div>
             <figure className="pvc-photo">
@@ -86,7 +87,7 @@ export function MaterialPatchPage({ patch }: { patch: Patch }) {
       <section className="pvc-quote">
         <div className="page-container patch-page-grid pvc-editorial">
           <div><h2>Have a patch in mind?</h2><p>Tell us what you’re making and where the patch will go.</p></div>
-          <Link className="button button-red" href={quoteUrl}>Get a quote <ArrowIcon /></Link>
+          <QuotePopup className="button button-red" href={quoteUrl}>Get a quote <ArrowIcon /></QuotePopup>
         </div>
       </section>
     </>

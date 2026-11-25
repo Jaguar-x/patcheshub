@@ -1,6 +1,7 @@
 import { pinBackings, pinTypes } from "./pins";
 
 export const patchBackings = ["Sew-on", "Iron-on", "Hook-and-loop"] as const;
+export const coinStyles = ["Soft Enamel", "Hard Enamel", "Offset Printed", "Die Struck"] as const;
 
 type Choice = { key: string; title: string; options: readonly string[]; icon: string };
 function choice(key: string, title: string, options: readonly string[], icon: string): Choice {
@@ -30,7 +31,7 @@ export function quoteChoices(product: string, material: string): Choice[] {
       ];
     case "coins":
       return [
-        choice("material", "Choose a coin style", ["Soft Enamel", "Hard Enamel", "Offset Printed", "Die Struck"], "coins"),
+        choice("material", "Choose a coin style", coinStyles, "coins"),
         choice("shape", "Choose a coin shape", ["Rounded", "Custom Shape"], "shape"),
         choice("design", "Choose a design area", ["Single Sided", "Double Sided"], "design"),
         choice("plating", "Choose a plating or finish", ["Gold", "Silver", "Copper", "Black", "Dual-Plating", "Antique Gold", "Antique Silver", "Antique Copper", "Antique Brass"], "color"),

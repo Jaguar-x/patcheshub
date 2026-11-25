@@ -1,3 +1,4 @@
+import { ClientLogoSlider } from "@/components/sections/client-logo-slider";
 import { CustomerReviews } from "@/components/sections/customer-reviews";
 import Image from "next/image";
 import Link from "next/link";
@@ -60,6 +61,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <ClientLogoSlider />
       <CustomerReviews />
 
       <section id="questions" className="faq-section section-space" aria-labelledby="faq-heading">

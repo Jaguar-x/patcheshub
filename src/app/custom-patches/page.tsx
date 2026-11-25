@@ -1,0 +1,146 @@
+import { QuotePopup } from "@/components/forms/quote-popup";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { FeaturedProducts } from "@/components/sections/featured-products";
+import { ArrowIcon } from "@/components/ui/icons";
+import { pageMetadata } from "@/config/metadata";
+
+import { ClientLogoSlider } from "@/components/sections/client-logo-slider";
+import { WhyChoosePatchesHub } from "@/components/sections/why-choose-patcheshub";
+import { PatchOrderProcess } from "@/components/sections/patch-order-process";
+import { PatchPortfolioCarousel } from "@/components/sections/patch-portfolio-carousel";
+import { PatchFaq } from "@/components/sections/patch-faq";
+import { blogPosts } from "@/content/blog-posts";
+import { patchTypes } from "@/content/patch-types";
+import styles from "./collection.module.css";
+const { title, description } = pageMetadata["/custom-patches"];
+const origin = process.env.NEXT_PUBLIC_SITE_URL;
+const url = origin ? new URL("/custom-patches", origin) : undefined;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  ...(url && {
+    alternates: { canonical: url },
+    robots: { index: true, follow: true },
+    openGraph: { title, description, url },
+  }),
+};
+
+const applications = [
+  ["Uniforms and workwear", "embroidered", "Give a team name or department emblem a raised thread finish that reads clearly on a sleeve."],
+  ["Hats and apparel", "leather", "Frame a simple wordmark in tonal leather. Measure the front panel so the patch sits comfortably above the brim."],
+  ["Bags and outdoor gear", "pvc", "Use molded relief for bold trail badges and pack emblems. Match the patch dimensions to the available loop panel."],
+  ["Schools and teams", "chenille", "Give varsity initials and mascots a plush surface with room for broad strokes and open shapes."],
+  ["Clubs and events", "woven", "Keep small lettering and fine lines readable on a lightweight badge for members or attendees."],
+  ["Artist merchandise", "printed", "Carry shaded illustrations and full-color artwork onto jacket backs, totes, and collectible patches."],
+] as const;
+
+const options = [
+  ["Backing", "Sew-on works for permanent placement. Consider iron-on for heat-compatible fabric or hook-and-loop for a badge you can swap."],
+  ["Border", "A wrapped thread edge frames a simple embroidered shape. A cut edge follows tighter contours, while molded PVC can incorporate its own raised rim."],
+  ["Shape and size", "Measure the garment panel at its narrowest point. Send both dimensions for a circle, rectangle, shield, or custom silhouette."],
+  ["Color and detail", "Send color references with your artwork. For gradients, consider print. For distinct raised color areas, consider PVC."],
+] as const;
+
+const questions = [
+  ["Can I start with a sketch?", "Yes. Send your sketch, logo, or reference image and tell us where the patch will go. We can review the artwork at your intended size."],
+  ["Can I order a single patch?", "Yes. Include your quantity in the quote request so we can price the material and setup for your run."],
+  ["Which material suits small lettering?", "Fine woven thread suits compact lettering. Print is another option for very detailed artwork or shaded colors."],
+  ["What determines the price?", "Size, material, backing, design complexity, and quantity all affect the quote. Include your delivery destination and deadline when requesting pricing."],
+  ["Will I see my design before production?", "Yes. Check the dimensions, spelling, colors, border, and attachment on your digital proof and request any changes before approval."],
+] as const;
+export default function CustomPatchesPage() {
+  return (
+    <>
+      <section className="pvc-hero patch-page-hero">
+        <div className="page-container">
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Custom Patches</span>
+          </nav>
+          <div className="patch-page-grid pvc-hero-grid">
+            <div>
+              <h1>Custom patches</h1>
+              <p className="pvc-intro">Turn your logo, illustration, or emblem into a patch for uniforms, hats, bags, or gear. Compare six materials to find the texture and level of detail that suit your artwork.</p>
+              <div className="pvc-actions">
+                <QuotePopup className="button button-red" href="/quote?product=patches">Get a patch quote <ArrowIcon /></QuotePopup>
+                <a className="text-link" href="#featured-products">Compare patch types <ArrowIcon /></a>
+              </div>
+            </div>
+            <figure className="pvc-photo">
+              <Image
+                src="/assets/products/patches/sunrise-patch-concept.png"
+                alt="Navy, red, and cream embroidered sunrise patch"
+                width={1254}
+                height={1254}
+                preload
+                sizes="(max-width: 899px) 90vw, 45vw"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <ClientLogoSlider />
+      <FeaturedProducts collectionPage />
+      <section className="section-space">
+        <div className={`page-container ${styles.callout}`}>
+          <div><h2>How do I get patches made?</h2><p>Start with the artwork and the item it will go on. A photo of the placement, your preferred size, and the number you need give us enough to prepare a quote.</p><QuotePopup href="/quote?product=patches" className="button button-red">Get a patch quote <ArrowIcon /></QuotePopup></div>
+          <Image src="/assets/products/patches/pvc-patch-backpack.png" alt="Molded patch mounted on a backpack" width={700} height={500} />
+        </div>
+      </section>
+      <WhyChoosePatchesHub />
+      <section className="section-space patch-showcase">
+        <div className="page-container">
+          <h2>Custom patches by use</h2>
+          <p className="pvc-section-intro">A custom patch is a separate emblem made from your artwork and attached to clothing or gear. Its placement helps determine the right material, size, and backing.</p>
+          <div className="patch-showcase-grid">
+            {applications.map(([title, material, copy]) => (
+              <article key={title} className="patch-glass-card">
+                <Image className={styles.thumbnail} src={`/assets/products/patches/${material}-lifestyle.webp`} alt="" width={600} height={380} sizes="(max-width: 700px) 90vw, 32vw" />
+                <h3>{title}</h3><p>{copy}</p>
+                <Link className="text-link" href={`/custom-patches/${material}-patch`}>Explore {material} patches <ArrowIcon /></Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <PatchOrderProcess name="patches" quoteUrl="/quote?product=patches" />
+      <section className="section-space patch-faq">
+        <div className="page-container patch-faq-layout">
+          <header><h2>Customize your patch</h2><p className="pvc-section-intro">Choose the details that determine how your patch fits, feels, and attaches.</p></header>
+          <div className="patch-faq-list">{options.map(([title, copy], index) => (
+            <details className="patch-glass-card patch-faq-card" name="patch-options" key={title} open={index === 0}>
+              <summary>{title}<span className="patch-faq-toggle" aria-hidden="true" /></summary><p>{copy}</p>
+            </details>
+          ))}</div>
+        </div>
+      </section>
+      <section className="section-space patch-showcase">
+        <div className="page-container">
+          <h2>Patchmaking guides</h2>
+          <div className="patch-showcase-grid">{blogPosts.filter(post => ["how-to-order", "choosing-a-patch-material", "choosing-a-patch-backing"].includes(post.slug)).map(post => (
+            <article className="patch-glass-card" key={post.slug}><h3>{post.title}</h3><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read {post.title.toLowerCase()} <ArrowIcon /></Link></article>
+          ))}</div>
+        </div>
+      </section>
+      <section className="section-space">
+        <div className={`page-container ${styles.callout}`}>
+          <div><h2>How much will my patches cost?</h2><p>A small woven label and a large molded emblem have different production costs. Share your design, dimensions, and quantity for pricing specific to your order.</p><QuotePopup href="/quote?product=patches" className="button button-red">Price my patches <ArrowIcon /></QuotePopup></div>
+          <Image src="/assets/products/patches/pvc-patch-collection.png" alt="Selection of molded patch designs" width={700} height={500} />
+        </div>
+      </section>
+      <PatchFaq name="Custom patches" questions={questions} />
+      <section className="section-space patch-showcase patch-showcase-portfolio">
+        <div className="page-container"><h2 id="patch-gallery">Patch inspiration gallery</h2>
+          <PatchPortfolioCarousel labelId="patch-gallery" slides={patchTypes.map(type => ({
+            title: type.name, description: type.tip,
+            image: { src: `/assets/patch-collection/${type.id}-sample.webp`, alt: type.finish, width: 900, height: 900 },
+          }))} />
+        </div>
+      </section>
+    </>
+  );
+}
+
+

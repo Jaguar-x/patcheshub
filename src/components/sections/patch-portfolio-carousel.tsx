@@ -37,6 +37,7 @@ export function PatchPortfolioCarousel({ slides, labelId }: {
     >
       <div className="patch-carousel-stage">
         {slides.map(({ title, description, image }, index) => {
+          if (count > 3 && index !== active && index !== (active + 1) % count && index !== (active + count - 1) % count) return null;
           const position = index === active ? "center"
             : count === 2 ? (index > active ? "right" : "left")
             : index === (active + 1) % count ? "right" : "left";

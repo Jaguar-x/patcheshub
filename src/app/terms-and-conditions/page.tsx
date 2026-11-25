@@ -1,11 +1,9 @@
+import { pageMetadata } from "@/config/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/sections/legal-page";
 
-export const metadata: Metadata = {
-  title: "Terms and Conditions",
-  description: "Read the PatchesHub terms for quotes, custom artwork, proof approval, and orders.",
-};
+export const metadata: Metadata = pageMetadata["/terms-and-conditions"];
 
 export default function TermsAndConditions() {
   return (

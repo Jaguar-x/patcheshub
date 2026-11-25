@@ -6,15 +6,14 @@ import { productCategories } from "@/content/products";
 import { QuoteIcon } from "@/components/ui/quote-icon";
 import { ArrowIcon, CheckIcon } from "@/components/ui/icons";
 
-const promotional = productCategories.filter(({ slug }) => slug !== "patches");
 const emptyQuote: Record<string, string> = {
-  category: "", product: "", material: "", quantity: "", width: "", height: "", unit: "in",
+  product: "", material: "", quantity: "", width: "", height: "", unit: "in",
   backing: "", name: "", email: "", instructions: "", phone: "",
 };
 
 export function QuoteForm({ initialProduct, initialMaterial }: { initialProduct?: string; initialMaterial?: string } = {}) {
-  const [step, setStep] = useState(initialProduct === "patches" ? 1 : initialProduct ? 2 : 0);
-  const [quote, setQuote] = useState(initialProduct ? { ...emptyQuote, category: initialProduct === "patches" ? "patches" : "promotional", product: initialProduct, material: initialMaterial ?? "" } : emptyQuote);
+  const [step, setStep] = useState(initialProduct ? 1 : 0);
+  const [quote, setQuote] = useState(initialProduct ? { ...emptyQuote, product: initialProduct, material: initialMaterial ?? "" } : emptyQuote);
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState("");
   const [pending, setPending] = useState(false);
@@ -25,8 +24,7 @@ export function QuoteForm({ initialProduct, initialMaterial }: { initialProduct?
 
   const choices = quoteChoices(quote.product, quote.material);
   const screens = [
-    { key: "category", title: "What are you looking for?", icon: "", options: ["patches", "promotional"] },
-    ...(quote.category === "promotional" ? [{ key: "product", title: "Choose a promotional product", icon: "", options: promotional.map(({ slug }) => slug) }] : []),
+    { key: "product", title: "What are you looking for?", icon: "", options: productCategories.map(({ slug }) => slug) },
     ...choices,
     { key: "order", title: "Tell us about your order" },
     { key: "contact", title: "Where should we send your quote?" },
@@ -107,14 +105,12 @@ export function QuoteForm({ initialProduct, initialMaterial }: { initialProduct?
       <h2 id="quote-step-heading" ref={heading} tabIndex={-1}>{screen.title}</h2>
       {"options" in screen && screen.options && <fieldset key={screen.key} className="quote-products" data-choice-count={screen.options.length} aria-labelledby="quote-step-heading">
         {screen.options.map((option) => {
-          const label = screen.key === "category"
-            ? (option === "patches" ? "Custom patches" : "Promotional products")
-            : productCategories.find(({ slug }) => slug === option)?.name ?? option;
+          const label = productCategories.find(({ slug }) => slug === option)?.name ?? option;
           return <label className="quote-product" key={option}>
             <input name={screen.key} type="radio" required checked={quote[screen.key] === option} onChange={() => {
-              if (screen.key === "category") {
-                setQuote((current) => ({ ...emptyQuote, name: current.name, email: current.email, instructions: current.instructions, phone: current.phone, category: option, product: option === "patches" ? "patches" : "" }));
-              } else if (screen.key === "product" || screen.key === "material") {
+              if (screen.key === "product") {
+                setQuote((current) => ({ ...emptyQuote, name: current.name, email: current.email, instructions: current.instructions, phone: current.phone, product: option }));
+              } else if (screen.key === "material") {
                 setQuote((current) => {
                   const next = { ...current, [screen.key]: option };
                   for (const { key } of choices) {

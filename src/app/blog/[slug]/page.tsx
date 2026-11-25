@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/config/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +22,8 @@ async function getPost(params: PostPageProps["params"]) {
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const post = await getPost(params);
-  return { title: post.title, description: post.description };
+  const path: `/blog/${(typeof blogPosts)[number]["slug"]}` = `/blog/${post.slug}`;
+  return pageMetadata[path];
 }
 
 export default async function BlogPostPage({ params }: PostPageProps) {

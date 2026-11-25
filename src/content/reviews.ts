@@ -13,6 +13,46 @@ type CustomerReview = {
 
 export const reviews: readonly CustomerReview[] = [
   {
+    id: "sample-pvc-5",
+    product: "pvc",
+    author: "Jules A.",
+    rating: 5,
+    quote: "The rubber patch flexes with the curved panel on my daypack.",
+    sample: true,
+  },
+  {
+    id: "sample-embroidered-5",
+    product: "embroidered",
+    author: "Nico J.",
+    rating: 5,
+    quote: "The satin stitching gives our script logo a clean finish.",
+    sample: true,
+  },
+  {
+    id: "sample-woven-5",
+    product: "woven",
+    author: "Harper Q.",
+    rating: 5,
+    quote: "The narrow lines on our compass design stayed sharp.",
+    sample: true,
+  },
+  {
+    id: "sample-chenille-5",
+    product: "chenille",
+    author: "Emery F.",
+    rating: 5,
+    quote: "The contrasting felt border makes our varsity numbers easy to pick out.",
+    sample: true,
+  },
+  {
+    id: "sample-printed-5",
+    product: "printed",
+    author: "Marley D.",
+    rating: 5,
+    quote: "The fine speckles in our illustration came through on the finished patch.",
+    sample: true,
+  },
+  {
     id: "sample-pvc-3",
     product: "pvc",
     author: "Blake H.",

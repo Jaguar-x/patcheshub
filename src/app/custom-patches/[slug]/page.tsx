@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/config/metadata";
 import { patchSearch } from "@/content/patch-search";
 import { MaterialPatchPage } from "@/components/sections/material-patch-page";
 import type { Metadata } from "next";
@@ -8,17 +9,18 @@ import { PvcPatchesPage } from "@/components/sections/pvc-patches-page";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return patchTypes.map(({ id }) => ({ slug: id }));
+  return patchTypes.map(({ id }) => ({ slug: `${id}-patch` }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const patch = patchTypes.find(({ id }) => id === slug);
+  const patch = patchTypes.find(({ id }) => `${id}-patch` === slug);
   if (!patch) return {};
 
-  const { title, description, photoAlt } = patchSearch[patch.id];
+  const { title, description } = pageMetadata[`/custom-patches/${patch.id}-patch`];
+  const { photoAlt } = patchSearch[patch.id];
   const origin = process.env.NEXT_PUBLIC_SITE_URL;
-  const url = origin ? new URL(`/patches/${patch.id}`, origin) : undefined;
+  const url = origin ? new URL(`/custom-patches/${patch.id}-patch`, origin) : undefined;
   const image = `/assets/products/patches/${patch.id}-lifestyle.webp`;
 
   return {
@@ -41,8 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PatchPage({ params }: Props) {
   const { slug } = await params;
-  if (slug === "pvc") return <PvcPatchesPage />;
-  const patch = patchTypes.find(({ id }) => id === slug);
+  if (slug === "pvc-patch") return <PvcPatchesPage />;
+  const patch = patchTypes.find(({ id }) => `${id}-patch` === slug);
   if (!patch || patch.id === "pvc") notFound();
   return <MaterialPatchPage patch={patch} />;
 }

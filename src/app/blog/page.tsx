@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/config/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,10 +6,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { blogPosts } from "@/content/blog-posts";
 import styles from "./blog.module.css";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Guides to designing, choosing, and ordering custom patches.",
-};
+export const metadata: Metadata = pageMetadata["/blog"];
 
 export default function BlogPage() {
   return (

@@ -1,11 +1,9 @@
+import { pageMetadata } from "@/config/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/sections/legal-page";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Learn how PatchesHub handles quote requests, contact details, and uploaded artwork.",
-};
+export const metadata: Metadata = pageMetadata["/privacy-policy"];
 
 export default function PrivacyPolicy() {
   return (

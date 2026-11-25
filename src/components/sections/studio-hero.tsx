@@ -1,3 +1,4 @@
+import { ReviewWidgets } from "@/components/sections/review-widgets";
 import Link from "next/link";
 import { ArrowIcon, CheckIcon, SparkIcon } from "@/components/ui/icons";
 import { StudioCollage } from "@/components/sections/studio-collage";
@@ -12,6 +13,7 @@ export function StudioHero() {
           <p className="studio-hero-description">Your logo. Your story. Something they’ll keep.<br />{" "}Patches, pins, coins, and keychains with a whole lot of personality.</p>
           <div className="studio-hero-actions"><Link href="/quote" className="button button-red">Let’s make your thing <ArrowIcon /></Link><a href="#products" className="hero-explore"><span>Explore<br />the possibilities</span><span className="circle-arrow"><ArrowIcon /></span></a></div>
           <div className="studio-hero-benefits"><span><CheckIcon /> No minimums. Really.</span><span><CheckIcon /> Design assistance.</span></div>
+          <ReviewWidgets />
         </div>
         <StudioCollage />
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { QuotePopup } from "@/components/forms/quote-popup";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowIcon } from "@/components/ui/icons";
 import { OrderStepArt } from "@/components/ui/order-step-art";
@@ -66,7 +66,7 @@ export function PatchOrderProcess({ name, quoteUrl, steps = defaultSteps, sectio
           ))}
         </div>
         <div className="patch-order-actions">
-          <Link className="button button-red" href={quoteUrl}>{actionLabel} <ArrowIcon /></Link>
+          <QuotePopup className="button button-red" href={quoteUrl}>{actionLabel} <ArrowIcon /></QuotePopup>
         </div>
       </div>
     </section>

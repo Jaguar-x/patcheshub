@@ -10,7 +10,7 @@ export function RelatedPatchTypes({ current }: { current: (typeof patchTypes)[nu
         <h2 id="related-patch-types">Explore other patch types</h2>
         <div className="related-patch-grid">
           {patchTypes.filter(({ id }) => id !== current).map(({ id, name, finish }) => (
-            <Link className="patch-glass-card related-patch-card" key={id} href={`/patches/${id}`}>
+            <Link className="patch-glass-card related-patch-card" key={id} href={`/custom-patches/${id}-patch`}>
               <Image src={`/assets/patch-collection/${id}-sample.webp`} alt="" width={900} height={900} sizes="(max-width: 599px) 45vw, (max-width: 999px) 30vw, 18vw" />
               <div className="related-patch-copy">
                 <h3>{name}</h3>

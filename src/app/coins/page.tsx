@@ -1,3 +1,5 @@
+import { QuotePopup } from "@/components/forms/quote-popup";
+import { pageMetadata } from "@/config/metadata";
 import { WhyChoosePatchesHub } from "@/components/sections/why-choose-patcheshub";
 import { PatchCardIcon } from "@/components/ui/patch-card-icon";
 import { CoinOptionIcon } from "@/components/ui/coin-option-icon";
@@ -11,8 +13,7 @@ import { PatchPortfolioCarousel } from "@/components/sections/patch-portfolio-ca
 import { ArrowIcon } from "@/components/ui/icons";
 import { QuoteIcon } from "@/components/ui/quote-icon";
 
-const title = "Custom Challenge Coins & Commemorative Coins";
-const description = "Design custom coins with enamel, printed, or die-struck artwork. Compare coin shapes, one- and two-sided designs, plating, and seven edge styles.";
+const { title, description } = pageMetadata["/coins"];
 const origin = process.env.NEXT_PUBLIC_SITE_URL;
 export const metadata: Metadata = {
   title, description,
@@ -83,7 +84,7 @@ export default function CoinsPage() {
             <div>
               <h1>Custom challenge coins.</h1>
               <p className="pvc-intro">Create a commemorative coin for a team, milestone, or collection. Build the design around your emblem, then choose how the faces, metal finish, and edge work together.</p>
-              <div className="pvc-actions"><Link className="button button-red" href={quoteUrl}>Get a coin quote <ArrowIcon /></Link></div>
+              <div className="pvc-actions"><QuotePopup className="button button-red" href={quoteUrl}>Get a coin quote <ArrowIcon /></QuotePopup></div>
             </div>
             <figure className="pvc-photo"><Image {...sunrise} preload sizes="(max-width: 699px) 90vw, 48vw" /></figure>
           </div>
@@ -117,7 +118,7 @@ export default function CoinsPage() {
                 {options.map((option, i) => {
                   const photo = stylePhotos[option];
                   return (
-                    <div className="coin-style-gallery-entry" key={option}>
+                    <div className="coin-style-gallery-entry" id={`coin-${photo.file}`} key={option}>
                       <dt>
                         <Image src={`/assets/products/coins/${photo.file}.webp`} alt={photo.alt} width={640} height={640} sizes="(max-width: 599px) 90vw, (max-width: 1099px) 45vw, 24vw" />
                         <span>{option}</span>

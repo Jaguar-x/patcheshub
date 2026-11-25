@@ -1,3 +1,4 @@
+import { QuotePopup } from "@/components/forms/quote-popup";
 import { KeychainFinishGuide } from "@/components/sections/keychain-finish-guide";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,7 +38,7 @@ export function KeychainsPage({ type }: { type?: (typeof keychainTypes)[number] 
               <p className="eyebrow"><span className="tiny-square" /> {type?.finish ?? "Custom accessories"}</p>
               <h1>Custom {name.toLowerCase()}.</h1>
               <p className="pvc-intro">{type?.description ?? "Make a keychain around your logo, illustration, or team name. Choose molded PVC for bold relief or embroidery for a tactile stitched finish."}</p>
-              <div className="pvc-actions"><Link className="button button-red" href={quoteUrl}>Get a keychain quote <ArrowIcon /></Link></div>
+              <div className="pvc-actions"><QuotePopup className="button button-red" href={quoteUrl}>Get a keychain quote <ArrowIcon /></QuotePopup></div>
             </div>
             {type?.id === "embroidered" ? (
               <figure className="pvc-photo">
@@ -181,7 +182,7 @@ export function KeychainsPage({ type }: { type?: (typeof keychainTypes)[number] 
         <section className="pvc-quote">
           <div className="page-container patch-page-grid pvc-editorial">
             <div><h2>Ready to design your keychain?</h2><p>Send your artwork or describe the idea, including the size, quantity, and any deadline.</p></div>
-            <Link className="button button-red" href={quoteUrl}>Get a keychain quote <ArrowIcon /></Link>
+            <QuotePopup className="button button-red" href={quoteUrl}>Get a keychain quote <ArrowIcon /></QuotePopup>
           </div>
         </section>
       )}
