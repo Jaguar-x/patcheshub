@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FeaturedProducts } from "@/components/sections/featured-products";
 import { ArrowIcon } from "@/components/ui/icons";
+import { QuoteIcon } from "@/components/ui/quote-icon";
 import { pageMetadata } from "@/config/metadata";
 
 import { ClientLogoSlider } from "@/components/sections/client-logo-slider";
@@ -36,6 +37,12 @@ const applications = [
   ["Clubs and events", "woven", "Keep small lettering and fine lines readable on a lightweight badge for members or attendees."],
   ["Artist merchandise", "printed", "Carry shaded illustrations and full-color artwork onto jacket backs, totes, and collectible patches."],
 ] as const;
+
+const guideIcons: Partial<Record<(typeof blogPosts)[number]["slug"], { kind: string; option?: string }>> = {
+  "how-to-order": { kind: "design" },
+  "choosing-a-patch-material": { kind: "design", option: "Woven" },
+  "choosing-a-patch-backing": { kind: "attachment", option: "Hook-and-loop" },
+};
 
 const options = [
   ["Backing", "Sew-on works for permanent placement. Consider iron-on for heat-compatible fabric or hook-and-loop for a badge you can swap."],
@@ -94,12 +101,12 @@ export default function CustomPatchesPage() {
         <div className="page-container">
           <h2>Custom patches by use</h2>
           <p className="pvc-section-intro">A custom patch is a separate emblem made from your artwork and attached to clothing or gear. Its placement helps determine the right material, size, and backing.</p>
-          <div className="patch-showcase-grid">
+          <div className={`${styles.cards} ${styles.useGrid}`}>
             {applications.map(([title, material, copy]) => (
-              <article key={title} className="patch-glass-card">
-                <Image className={styles.thumbnail} src={`/assets/products/patches/${material}-lifestyle.webp`} alt="" width={600} height={380} sizes="(max-width: 700px) 90vw, 32vw" />
+              <article key={title} className={`patch-glass-card ${styles.card}`}>
+                <Image className={styles.thumbnail} src={`/assets/products/patches/${material}-lifestyle.webp`} alt="" width={600} height={380} sizes="(max-width: 579px) 90vw, (max-width: 899px) 45vw, 30vw" />
                 <h3>{title}</h3><p>{copy}</p>
-                <Link className="text-link" href={`/custom-patches/${material}-patch`}>Explore {material} patches <ArrowIcon /></Link>
+                <Link className="text-link" href={`/custom-patches/${material}-patch`}>Explore {material === "pvc" ? "PVC" : material} patches <ArrowIcon /></Link>
               </article>
             ))}
           </div>
@@ -119,9 +126,21 @@ export default function CustomPatchesPage() {
       <section className="section-space patch-showcase">
         <div className="page-container">
           <h2>Patchmaking guides</h2>
-          <div className="patch-showcase-grid">{blogPosts.filter(post => ["how-to-order", "choosing-a-patch-material", "choosing-a-patch-backing"].includes(post.slug)).map(post => (
-            <article className="patch-glass-card" key={post.slug}><h3>{post.title}</h3><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read {post.title.toLowerCase()} <ArrowIcon /></Link></article>
-          ))}</div>
+          <div className={styles.cards}>
+            {blogPosts.map(post => {
+              const icon = guideIcons[post.slug];
+              if (!icon) return null;
+
+              return (
+                <article className={`patch-glass-card ${styles.card}`} key={post.slug}>
+                  <span className={styles.guideIcon}><QuoteIcon {...icon} /></span>
+                  <h3>{post.title}</h3>
+                  <p>{post.description}</p>
+                  <Link className="text-link" href={`/blog/${post.slug}`}>Read {post.title.toLowerCase()} <ArrowIcon /></Link>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
       <section className="section-space">
@@ -137,6 +156,23 @@ export default function CustomPatchesPage() {
             title: type.name, description: type.tip,
             image: { src: `/assets/patch-collection/${type.id}-sample.webp`, alt: type.finish, width: 900, height: 900 },
           }))} />
+        </div>
+      </section>
+      <section className={`section-space ${styles.closingSection}`} aria-labelledby="patch-quote-heading">
+        <div className={`page-container ${styles.closingBanner}`}>
+          <div className={styles.closingCopy}>
+            <h2 id="patch-quote-heading">Make your next custom patch</h2>
+            <p>Send your artwork or tell us what you have in mind. We’ll help you choose a material and backing and price it for the quantity you need.</p>
+            <QuotePopup href="/quote?product=patches" className="button button-red">Get a custom patch quote <ArrowIcon /></QuotePopup>
+          </div>
+          <Image
+            className={styles.closingPhoto}
+            src="/assets/products/patches/pvc-patch-relief.png"
+            alt="Close-up of a custom mountain shield patch with raised coral and cream details"
+            width={1536}
+            height={1024}
+            sizes="(max-width: 740px) 90vw, 46vw"
+          />
         </div>
       </section>
     </>

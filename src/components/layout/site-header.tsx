@@ -129,16 +129,18 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse" && !productNavigationRef.current?.querySelector(":focus-visible")) closeProducts();
+      }}
+    >
       <div className="page-container header-inner">
         <BrandLogo />
         <nav aria-label="Main navigation" className="desktop-nav">
           <div
             ref={productNavigationRef}
             className="product-navigation"
-            onPointerLeave={(event) => {
-              if (event.pointerType === "mouse" && !event.currentTarget.querySelector(":focus-visible")) closeProducts();
-            }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget as Node)) closeProducts();
             }}
@@ -158,28 +160,37 @@ export function SiteHeader() {
                 <ul className="page-container product-menu-grid">
                   {productMenu.map(({ id, name, href, links }) => links ? (
                     <li className="product-menu-group" key={id}>
-                      <button
-                        type="button"
-                        className="product-menu-category"
-                        id={`product-category-${id}`}
-                        aria-expanded={activeProduct === id}
-                        aria-controls={`product-links-${id}`}
+                      <div
+                        className="product-menu-category-row"
                         onPointerEnter={(event) => {
                           if (event.pointerType === "mouse") setActiveProduct(id);
                         }}
-                        onClick={() => setActiveProduct(id)}
                       >
-                        <ProductMenuLabel id={id} name={name} />
-                        <DropdownChevron />
-                      </button>
+                        {id === "badge" && href && (
+                          <Link className="product-menu-category" href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenus}>
+                            <ProductMenuLabel id={id} name={name} />
+                          </Link>
+                        )}
+                        <button
+                          type="button"
+                          className="product-menu-category"
+                          aria-label={id === "badge" ? `${name} submenu` : undefined}
+                          aria-expanded={activeProduct === id}
+                          aria-controls={`product-links-${id}`}
+                          onClick={() => setActiveProduct(id)}
+                        >
+                          {id !== "badge" && <ProductMenuLabel id={id} name={name} />}
+                          <DropdownChevron />
+                        </button>
+                      </div>
                       <ul
                         className="product-menu-links"
                         id={`product-links-${id}`}
-                        aria-labelledby={`product-category-${id}`}
+                        aria-label={name}
                         hidden={activeProduct !== id}
                       >
                         {links.map((link) => <li key={link.href}>{renderProductLink(link)}</li>)}
-                        {href && <li className="product-menu-overview">{renderProductLink({ href, name: `View all ${name.toLowerCase()}` })}</li>}
+                        {id !== "badge" && href && <li className="product-menu-overview">{renderProductLink({ href, name: `View all ${name.toLowerCase()}` })}</li>}
                       </ul>
                     </li>
                   ) : (
@@ -216,13 +227,23 @@ export function SiteHeader() {
             <summary>Products <DropdownChevron /></summary>
             <div className="mobile-products">
               {productMenu.map(({ id, name, href, links }) => links ? (
-                <details className="mobile-submenu" key={id}>
-                  <summary><ProductMenuLabel id={id} name={name} /> <DropdownChevron /></summary>
-                  <ul>
-                    {href && <li>{renderProductLink({ href, name: `View all ${name.toLowerCase()}` })}</li>}
-                    {links.map((link) => <li key={link.href}>{renderProductLink(link)}</li>)}
-                  </ul>
-                </details>
+                <div className={id === "badge" ? "mobile-product-split" : undefined} key={id}>
+                  {id === "badge" && href && (
+                    <Link className="mobile-product-link" href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenus}>
+                      <ProductMenuLabel id={id} name={name} />
+                    </Link>
+                  )}
+                  <details className="mobile-submenu">
+                    <summary aria-label={id === "badge" ? `${name} submenu` : undefined}>
+                      {id !== "badge" && <ProductMenuLabel id={id} name={name} />}
+                      <DropdownChevron />
+                    </summary>
+                    <ul>
+                      {id !== "badge" && href && <li>{renderProductLink({ href, name: `View all ${name.toLowerCase()}` })}</li>}
+                      {links.map((link) => <li key={link.href}>{renderProductLink(link)}</li>)}
+                    </ul>
+                  </details>
+                </div>
               ) : (
                 <Link key={id} className="mobile-product-link" href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenus}>
                   <ProductMenuLabel id={id} name={name} />

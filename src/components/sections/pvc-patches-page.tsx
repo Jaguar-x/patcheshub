@@ -69,7 +69,14 @@ export function PvcPatchesPage() {
               </div>
             </div>
             <figure className="pvc-photo">
-              <Image src={`${assetPath}/pvc-patch-collection.png`} alt="Three molded PVC patch concepts in round, triangular, and shield shapes" width={1536} height={1024} preload sizes="(max-width: 699px) 90vw, 52vw" />
+              <Image
+                src={`${assetPath}/pvc-patches-hero.webp`}
+                alt="Three molded PVC patches showing a sculpted mountain goat, round compass, and rectangular trail design"
+                width={1254}
+                height={1254}
+                preload
+                sizes="(max-width: 699px) 90vw, 52vw"
+              />
             </figure>
           </div>
         </div>

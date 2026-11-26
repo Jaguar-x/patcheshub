@@ -16,6 +16,14 @@ import { ArrowIcon } from "@/components/ui/icons";
 
 type Patch = Exclude<(typeof patchTypes)[number], { id: "pvc" }>;
 
+const heroAlt: Record<Patch["id"], string> = {
+  embroidered: "Three embroidered patches with raised stitching: a pine tree, sunrise, and kingfisher",
+  woven: "Three fine-woven patches on lavender: a botanical rectangle, round lighthouse, and die-cut moth",
+  chenille: "Three plush chenille patches: a varsity letter A, round star, and green paw print",
+  leather: "Three leather patches showing mountain, oak leaf, and wave designs in tan, brown, and black",
+  printed: "Three full-color printed patches featuring a sunset, vintage race car, and cut-to-shape wildflowers",
+};
+
 export function MaterialPatchPage({ patch }: { patch: Patch }) {
   const design = patchDesigns[patch.id];
   const quoteUrl = `/quote?product=patches&style=${patch.id}`;
@@ -39,7 +47,14 @@ export function MaterialPatchPage({ patch }: { patch: Patch }) {
               </div>
             </div>
             <figure className="pvc-photo">
-              <Image src={`/assets/patch-collection/${patch.id}-sample.webp`} alt={`${patch.name} sample showing ${patch.finish.toLowerCase()}`} width={900} height={900} preload sizes="(max-width: 699px) 90vw, 52vw" />
+              <Image
+                src={`/assets/products/patches/${patch.id}-patches-hero.webp`}
+                alt={heroAlt[patch.id]}
+                width={1254}
+                height={1254}
+                preload
+                sizes="(max-width: 699px) 90vw, 52vw"
+              />
             </figure>
           </div>
         </div>
