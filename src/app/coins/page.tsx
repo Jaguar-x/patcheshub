@@ -5,6 +5,7 @@ import { PatchCardIcon } from "@/components/ui/patch-card-icon";
 import { CoinOptionIcon } from "@/components/ui/coin-option-icon";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ProductHeroSlider } from "@/components/sections/product-hero-slider";
 import Link from "next/link";
 import { quoteChoices } from "@/content/quote";
 import { PatchFaq } from "@/components/sections/patch-faq";
@@ -86,7 +87,7 @@ export default function CoinsPage() {
               <p className="pvc-intro">Create a commemorative coin for a team, milestone, or collection. Build the design around your emblem, then choose how the faces, metal finish, and edge work together.</p>
               <div className="pvc-actions"><QuotePopup className="button button-red" href={quoteUrl}>Get a coin quote <ArrowIcon /></QuotePopup></div>
             </div>
-            <figure className="pvc-photo"><Image {...sunrise} preload sizes="(max-width: 699px) 90vw, 48vw" /></figure>
+            <ProductHeroSlider label="Challenge coin photos" image={{ ...sunrise, preload: true, sizes: "(max-width: 699px) 90vw, 48vw" }} />
           </div>
         </div>
       </section>
@@ -95,15 +96,15 @@ export default function CoinsPage() {
         <div className="page-container pin-use-layout">
           <div>
             <h2 id="coin-benefits-title">Benefits of custom coins</h2>
-            <figure className="pvc-photo keychain-feature-photo coin-benefits-photo">
+            <figure className="pvc-photo keychain-feature-photo product-accordion-photo">
               <Image src="/assets/products/coins/benefits.webp" alt="Antique brass commemorative coin in an open navy presentation box" width={1200} height={800} sizes="(max-width: 699px) 90vw, 42vw" />
               <figcaption>Commemorative coin presentation concept</figcaption>
             </figure>
           </div>
-          <div className="patch-faq-list coin-benefits-accordion">
-            <details className="patch-glass-card patch-faq-card" name="coin-benefits" open><summary><span className="coin-benefit-label"><PatchCardIcon kind="badge" /><span>Recognize a milestone</span></span><span className="patch-faq-toggle" aria-hidden="true" /></summary><p>Give team members, volunteers, or event participants a keepsake tied to a specific achievement. Use a date, emblem, or short inscription to record what the coin commemorates.</p></details>
-            <details className="patch-glass-card patch-faq-card" name="coin-benefits"><summary><span className="coin-benefit-label"><PatchCardIcon kind="layers" /><span>Make the design tactile</span></span><span className="patch-faq-toggle" aria-hidden="true" /></summary><p>Raised metal, recessed backgrounds, and patterned edges give the artwork a physical texture. Use relief to highlight the central emblem and choose a finish that helps it stand out.</p></details>
-            <details className="patch-glass-card patch-faq-card" name="coin-benefits"><summary><span className="coin-benefit-label"><PatchCardIcon kind="box" /><span>Create a coordinated set</span></span><span className="patch-faq-toggle" aria-hidden="true" /></summary><p>Keep a shared shape and finish across a series, then change the reverse for each year, chapter, or achievement. The front ties the collection together while each coin marks its own occasion.</p></details>
+          <div className="patch-faq-list product-accordion">
+            <details className="patch-glass-card patch-faq-card" name="coin-benefits" open><summary><span className="product-accordion-label"><PatchCardIcon kind="badge" /><span>Recognize a milestone</span></span><span className="patch-faq-toggle" aria-hidden="true" /></summary><p>Give team members, volunteers, or event participants a keepsake tied to a specific achievement. Use a date, emblem, or short inscription to record what the coin commemorates.</p></details>
+            <details className="patch-glass-card patch-faq-card" name="coin-benefits"><summary><span className="product-accordion-label"><PatchCardIcon kind="layers" /><span>Make the design tactile</span></span><span className="patch-faq-toggle" aria-hidden="true" /></summary><p>Raised metal, recessed backgrounds, and patterned edges give the artwork a physical texture. Use relief to highlight the central emblem and choose a finish that helps it stand out.</p></details>
+            <details className="patch-glass-card patch-faq-card" name="coin-benefits"><summary><span className="product-accordion-label"><PatchCardIcon kind="box" /><span>Create a coordinated set</span></span><span className="patch-faq-toggle" aria-hidden="true" /></summary><p>Keep a shared shape and finish across a series, then change the reverse for each year, chapter, or achievement. The front ties the collection together while each coin marks its own occasion.</p></details>
           </div>
         </div>
       </section>

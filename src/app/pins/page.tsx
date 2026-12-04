@@ -3,6 +3,7 @@ import { pageMetadata } from "@/config/metadata";
 import { PinBackingPicker } from "@/components/sections/pin-backing-picker";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ProductHeroSlider } from "@/components/sections/product-hero-slider";
 import Link from "next/link";
 import { PatchFaq } from "@/components/sections/patch-faq";
 import { PatchOrderProcess } from "@/components/sections/patch-order-process";
@@ -45,9 +46,7 @@ export default function PinsPage() {
               <p className="pvc-intro">Turn a logo, illustration, or emblem into a pin for jackets, hats, bags, and displays. Compare enamel and metal finishes, then choose a backing that suits where the pin will go.</p>
               <div className="pvc-actions"><QuotePopup className="button button-red" href={quoteUrl}>Get a pin quote <ArrowIcon /></QuotePopup></div>
             </div>
-            <figure className="pvc-photo">
-              <Image {...sunrise} preload sizes="(max-width: 699px) 90vw, 48vw" />
-            </figure>
+            <ProductHeroSlider label="Lapel pin photos" image={{ ...sunrise, preload: true, sizes: "(max-width: 699px) 90vw, 48vw" }} />
           </div>
         </div>
       </section>

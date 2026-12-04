@@ -1,6 +1,7 @@
 import { QuotePopup } from "@/components/forms/quote-popup";
 import { KeychainFinishGuide } from "@/components/sections/keychain-finish-guide";
 import Image from "next/image";
+import { ProductHeroSlider } from "@/components/sections/product-hero-slider";
 import Link from "next/link";
 import { keychainSpecifications } from "@/content/keychain-specifications";
 import { keychainGuides } from "@/content/keychain-guides";
@@ -40,15 +41,24 @@ export function KeychainsPage({ type }: { type?: (typeof keychainTypes)[number] 
               <p className="pvc-intro">{type?.description ?? "Make a keychain around your logo, illustration, or team name. Choose molded PVC for bold relief or embroidery for a tactile stitched finish."}</p>
               <div className="pvc-actions"><QuotePopup className="button button-red" href={quoteUrl}>Get a keychain quote <ArrowIcon /></QuotePopup></div>
             </div>
-            {type?.id === "embroidered" ? (
-              <figure className="pvc-photo">
-                <Image src="/assets/products/keychains/embroidered-portfolio.webp" alt="Embroidered fabric key fob concepts with stitched lettering and split rings" width={1200} height={800} preload sizes="(max-width: 699px) 90vw, 48vw" />
-              </figure>
-            ) : (
-              <figure className="pvc-photo">
-                <Image src="/assets/products/keychains/sunrise-keychain-concept.png" alt="Navy and red sunrise keychain concept with a metal ring" width={700} height={700} preload sizes="(max-width: 699px) 90vw, 48vw" />
-              </figure>
-            )}
+            <ProductHeroSlider
+              label={`${name} photos`}
+              image={{
+                ...(type?.id === "embroidered" ? {
+                  src: "/assets/products/keychains/embroidered-portfolio.webp",
+                  alt: "Embroidered fabric key fob concepts with stitched lettering and split rings",
+                  width: 1200,
+                  height: 800,
+                } : {
+                  src: "/assets/products/keychains/sunrise-keychain-concept.png",
+                  alt: "Navy and red sunrise keychain concept with a metal ring",
+                  width: 700,
+                  height: 700,
+                }),
+                preload: true,
+                sizes: "(max-width: 699px) 90vw, 48vw",
+              }}
+            />
           </div>
         </div>
       </section>

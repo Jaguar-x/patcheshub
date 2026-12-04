@@ -1,3 +1,5 @@
+import { PatchOptionsAccordion } from "@/components/sections/patch-options-accordion";
+import { patchSearch } from "@/content/patch-search";
 import { QuotePopup } from "@/components/forms/quote-popup";
 import { PatchPhotoPrint } from "@/components/sections/patch-photo-print";
 import { CustomerReviews } from "@/components/sections/customer-reviews";
@@ -8,8 +10,8 @@ import { PatchPlanning } from "@/components/sections/patch-planning";
 import { PatchFaq } from "@/components/sections/patch-faq";
 import { PatchOrderProcess } from "@/components/sections/patch-order-process";
 import { PatchPortfolioCarousel } from "@/components/sections/patch-portfolio-carousel";
+import { ProductHeroSlider } from "@/components/sections/product-hero-slider";
 import { PatchBenefits } from "@/components/sections/patch-showcase";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/icons";
 
@@ -68,42 +70,40 @@ export function PvcPatchesPage() {
                 <QuotePopup className="button button-red" href={quoteUrl}>Get a PVC patch quote <ArrowIcon /></QuotePopup>
               </div>
             </div>
-            <figure className="pvc-photo">
-              <Image
-                src={`${assetPath}/pvc-patches-hero.webp`}
-                alt="Three molded PVC patches showing a sculpted mountain goat, round compass, and rectangular trail design"
-                width={1254}
-                height={1254}
-                preload
-                sizes="(max-width: 699px) 90vw, 52vw"
-              />
-            </figure>
+            <ProductHeroSlider
+              label="PVC patch photos"
+              image={{
+                src: `${assetPath}/pvc-patches-hero.webp`,
+                alt: "Three molded PVC patches showing a sculpted mountain goat, round compass, and rectangular trail design",
+                width: 1254,
+                height: 1254,
+                preload: true,
+                sizes: "(max-width: 699px) 90vw, 52vw",
+              }}
+            />
           </div>
         </div>
       </section>
+      <PatchOptionsAccordion
+        id="pvc-design"
+        title="Build depth into your design"
+        intro="A mold gives PVC rubber patches their shape and relief. Separate color areas help logos and lettering stay easy to read."
+        photo={{
+          src: `${assetPath}/pvc-lifestyle.webp`,
+          alt: patchSearch.pvc.photoAlt,
+          caption: "Molded PVC patch on an outdoor pack",
+        }}
+        options={[
+          ["Choose 2D or 3D relief", "Use flat levels for graphic artwork or ask about rounded relief for a more sculpted surface."],
+          ["Set the shape and size", "Choose a circle, shield, or outline that follows your artwork. Measure the surface where the patch will go."],
+          ["Pick a backing", "Choose a removable backing for a compatible loop panel or tell us if the patch needs to stay attached."],
+        ]}
+      />
       <div className="pvc-benefits"><div className="page-container"><span>No minimum order quantity</span><span>Design assistance</span><span>Proof revisions</span></div></div>
 
       <PatchBenefits id="pvc" name="PVC patches" />
 
       <PatchPhotoPrint id="pvc" />
-
-      <section id="pvc-design" className="section-space patch-design-section">
-        <div className="page-container patch-page-grid pvc-editorial">
-          <figure className="pvc-photo">
-            <Image src={`${assetPath}/pvc-patch-relief.png`} alt="Close-up of raised coral and cream details molded into a navy PVC shield patch concept" width={1536} height={1024} sizes="(max-width: 699px) 90vw, 48vw" />
-          </figure>
-          <div>
-            <p className="eyebrow">Design options</p>
-            <h2>Build depth into your design.</h2>
-            <p>A mold gives PVC rubber patches their shape and relief. Separate color areas help simple logos, bold lettering, and emblems stay easy to read.</p>
-            <dl className="pvc-specs">
-              <div><dt>2D or 3D relief</dt><dd>Use flat levels for graphic artwork or ask about rounded detail for a sculpted look.</dd></div>
-              <div><dt>Shape and size</dt><dd>Choose a circle, shield, or an outline that follows your artwork. Measure the surface where the patch will go.</dd></div>
-              <div><dt>Backing</dt><dd>Tell us whether you need a removable patch for a loop panel or a permanent attachment. We can discuss what fits your project.</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
 
       <RelatedPatchTypes current="pvc" />
 

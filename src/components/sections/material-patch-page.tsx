@@ -1,3 +1,5 @@
+import { PatchOptionsAccordion } from "@/components/sections/patch-options-accordion";
+import { patchSearch } from "@/content/patch-search";
 import { QuotePopup } from "@/components/forms/quote-popup";
 import { PatchPhotoPrint } from "@/components/sections/patch-photo-print";
 import { CustomerReviews } from "@/components/sections/customer-reviews";
@@ -8,7 +10,7 @@ import { PatchPlanning } from "@/components/sections/patch-planning";
 import { PatchFaq } from "@/components/sections/patch-faq";
 import { PatchOrderProcess } from "@/components/sections/patch-order-process";
 import { PatchBenefits, PatchPortfolio } from "@/components/sections/patch-showcase";
-import Image from "next/image";
+import { ProductHeroSlider } from "@/components/sections/product-hero-slider";
 import Link from "next/link";
 import { patchTypes } from "@/content/patch-types";
 import { patchDesigns } from "@/content/patch-designs";
@@ -46,39 +48,36 @@ export function MaterialPatchPage({ patch }: { patch: Patch }) {
                 <QuotePopup className="button button-red" href={quoteUrl}>Get a quote <ArrowIcon /></QuotePopup>
               </div>
             </div>
-            <figure className="pvc-photo">
-              <Image
-                src={`/assets/products/patches/${patch.id}-patches-hero.webp`}
-                alt={heroAlt[patch.id]}
-                width={1254}
-                height={1254}
-                preload
-                sizes="(max-width: 699px) 90vw, 52vw"
-              />
-            </figure>
+            <ProductHeroSlider
+              label={`${patch.name} photos`}
+              image={{
+                src: `/assets/products/patches/${patch.id}-patches-hero.webp`,
+                alt: heroAlt[patch.id],
+                width: 1254,
+                height: 1254,
+                preload: true,
+                sizes: "(max-width: 699px) 90vw, 52vw",
+              }}
+            />
           </div>
         </div>
       </section>
+      <PatchOptionsAccordion
+        id="design-options"
+        title={design.heading}
+        intro={patch.tip}
+        photo={{
+          src: `/assets/products/patches/${patch.id}-lifestyle.webp`,
+          alt: patchSearch[patch.id].photoAlt,
+          caption: `${patch.name} in use`,
+        }}
+        options={design.options}
+      />
       <div className="pvc-benefits"><div className="page-container"><span>No minimum order quantity</span><span>Design assistance</span><span>Proof revisions</span></div></div>
 
       <PatchBenefits id={patch.id} name={patch.name} />
 
       <PatchPhotoPrint id={patch.id} />
-
-      <section id="design-options" className="section-space patch-design-section">
-        <div className="page-container patch-page-grid pvc-editorial">
-          <div>
-            <p className="eyebrow">Design options</p>
-            <h2>{design.heading}</h2>
-            <p>{patch.tip}</p>
-          </div>
-          <dl className="pvc-specs">
-            {design.options.map(([label, description]) => (
-              <div key={label}><dt>{label}</dt><dd>{description}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
 
       <RelatedPatchTypes current={patch.id} />
 

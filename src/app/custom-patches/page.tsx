@@ -1,9 +1,11 @@
 import { QuotePopup } from "@/components/forms/quote-popup";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ProductHeroSlider } from "@/components/sections/product-hero-slider";
 import Link from "next/link";
 import { FeaturedProducts } from "@/components/sections/featured-products";
 import { ArrowIcon } from "@/components/ui/icons";
+import { PatchOptionsAccordion } from "@/components/sections/patch-options-accordion";
 import { QuoteIcon } from "@/components/ui/quote-icon";
 import { pageMetadata } from "@/config/metadata";
 
@@ -45,10 +47,10 @@ const guideIcons: Partial<Record<(typeof blogPosts)[number]["slug"], { kind: str
 };
 
 const options = [
-  ["Backing", "Sew-on works for permanent placement. Consider iron-on for heat-compatible fabric or hook-and-loop for a badge you can swap."],
-  ["Border", "A wrapped thread edge frames a simple embroidered shape. A cut edge follows tighter contours, while molded PVC can incorporate its own raised rim."],
-  ["Shape and size", "Measure the garment panel at its narrowest point. Send both dimensions for a circle, rectangle, shield, or custom silhouette."],
-  ["Color and detail", "Send color references with your artwork. For gradients, consider print. For distinct raised color areas, consider PVC."],
+  ["Match the material to your artwork", "Choose embroidery for raised stitching, woven thread for small lettering, or print for gradients and shading. Molded PVC works well for bold shapes with distinct, raised color areas."],
+  ["Measure the placement", "Measure the flat space where the patch will sit and leave room around seams, pockets, and zippers. Share the available width and height so the design can be checked at actual size."],
+  ["Choose how the patch attaches", "Use sew-on for permanent placement or hook-and-loop if you need to swap patches. For iron-on, check that the garment can handle the application temperature."],
+  ["Decide how to finish the edge", "A wrapped thread edge works well on circles, rectangles, and other simple outlines. A cut edge follows tight curves and irregular shapes. Molded PVC can include a raised rim in the design."],
 ] as const;
 
 const questions = [
@@ -75,19 +77,29 @@ export default function CustomPatchesPage() {
                 <a className="text-link" href="#featured-products">Compare patch types <ArrowIcon /></a>
               </div>
             </div>
-            <figure className="pvc-photo">
-              <Image
-                src="/assets/products/patches/sunrise-patch-concept.png"
-                alt="Navy, red, and cream embroidered sunrise patch"
-                width={1254}
-                height={1254}
-                preload
-                sizes="(max-width: 899px) 90vw, 45vw"
-              />
-            </figure>
+            <ProductHeroSlider
+              label="Custom patch photos"
+              image={{
+                src: "/assets/products/patches/sunrise-patch-concept.png",
+                alt: "Navy, red, and cream embroidered sunrise patch",
+                width: 1254,
+                height: 1254,
+                preload: true,
+                sizes: "(max-width: 899px) 90vw, 45vw",
+              }}
+            />
           </div>
         </div>
       </section>
+      <PatchOptionsAccordion
+        title="Customize your patch"
+        photo={{
+          src: "/assets/products/patches/embroidered-lifestyle.webp",
+          alt: "Round embroidered patch with cream lettering on a navy work jacket",
+          caption: "Embroidered patch on a work jacket",
+        }}
+        options={options}
+      />
       <ClientLogoSlider />
       <FeaturedProducts collectionPage />
       <section className="section-space">
@@ -113,16 +125,6 @@ export default function CustomPatchesPage() {
         </div>
       </section>
       <PatchOrderProcess name="patches" quoteUrl="/quote?product=patches" />
-      <section className="section-space patch-faq">
-        <div className="page-container patch-faq-layout">
-          <header><h2>Customize your patch</h2><p className="pvc-section-intro">Choose the details that determine how your patch fits, feels, and attaches.</p></header>
-          <div className="patch-faq-list">{options.map(([title, copy], index) => (
-            <details className="patch-glass-card patch-faq-card" name="patch-options" key={title} open={index === 0}>
-              <summary>{title}<span className="patch-faq-toggle" aria-hidden="true" /></summary><p>{copy}</p>
-            </details>
-          ))}</div>
-        </div>
-      </section>
       <section className="section-space patch-showcase">
         <div className="page-container">
           <h2>Patchmaking guides</h2>
